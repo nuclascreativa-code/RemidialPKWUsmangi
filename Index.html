@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remedial PSAT PKWU - Continental Cuisine SMAN 1 Sariwangi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-hover: #B5952F;
+            --dark-bg: #121212;
+            --glass-bg: rgba(30, 30, 30, 0.65);
+            --glass-border: rgba(212, 175, 55, 0.2);
+        }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: radial-gradient(circle at 50% 0%, #2a2a2a 0%, var(--dark-bg) 100%);
+            color: #f3f4f6; 
+            user-select: none;
+            -webkit-user-select: none;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        /* Harmony OS Glassmorphism */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(150%);
+            -webkit-backdrop-filter: blur(24px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        .glass-input option { background: #1e1e1e; color: #fff; }
+        
+        .blur-screen { filter: blur(20px) grayscale(50%); pointer-events: none; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 4px; }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #E5C05C 0%, #C19B38 100%);
+            color: #121212;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        .btn-gold:active { transform: scale(0.96); }
+
+        .option-card {
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+            transition: all 0.3s ease;
+        }
+        .option-input:checked + .option-card {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+        }
+        .option-input:checked + .option-card .abjad-badge {
+            background: var(--gold-primary);
+            color: #121212;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center py-4 md:py-8 px-4" oncontextmenu="return false;">
+
+    <div class="w-full max-w-6xl glass-panel rounded-3xl flex flex-col overflow-hidden transition-all duration-500 relative" id="app-container">
+        
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-70"></div>
+
+        <div id="register-screen" class="text-center p-8 md:p-16">
+            <div class="mb-6 flex justify-center gap-4 text-4xl text-[#D4AF37]">
+                <i class="fas fa-utensils drop-shadow-lg"></i>
+                <i class="fas fa-wine-glass-alt drop-shadow-lg"></i>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 text-white tracking-tight">Remedial PSAT PKWU</h1>
+            <p class="text-sm md:text-base font-medium text-[#D4AF37] mb-8 uppercase tracking-widest">Continental Cuisine Management</p>
+            
+            <div class="inline-block mb-8 bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-2xl text-sm font-semibold backdrop-blur-sm">
+                <i class="fas fa-shield-alt mr-2"></i>Sistem Terkunci: Layar Penuh & Anti-Tab
+            </div>
+
+            <div class="max-w-md mx-auto text-left space-y-5 bg-black/20 p-8 rounded-3xl border border-white/5 shadow-inner">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-2 ml-1"><i class="fas fa-chair mr-2 text-[#D4AF37]"></i>Pilih Meja (Kelas)</label>
+                    <select id="class_select" onchange="loadSiswa()" class="w-full px-5 py-4 glass-input rounded-2xl text-sm cursor-pointer appearance-none">
+                        <option value="">-- Silakan Pilih Kelas --</option>
+                        <option value="XI 01">XI 01</option><option value="XI 02">XI 02</option>
+                        <option value="XI 03">XI 03</option><option value="XI 04">XI 04</option>
+                        <option value="XI 05">XI 05</option><option value="XI 06">XI 06</option>
+                        <option value="XI 07">XI 07</option>
+                        <option value="Manual">Input Manual (Tamu Khusus)</option>
+                    </select>
+                </div>
+                
+                <div id="student_select_container" class="hidden">
+                    <label class="block text-sm font-semibold text-gray-300 mb-2 ml-1"><i class="fas fa-user-tie mr-2 text-[#D4AF37]"></i>Nama Reservasi</label>
+                    <select id="student_select" class="w-full px-5 py-4 glass-input rounded-2xl text-sm cursor-pointer appearance-none">
+                    </select>
+                </div>
+
+                <div id="manual_input_container" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2 ml-1">NIS</label>
+                        <input type="number" id="manual_nis" class="w-full px-5 py-4 glass-input rounded-2xl text-sm" placeholder="Masukkan NIS...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2 ml-1">Nama Lengkap</label>
+                        <input type="text" id="manual_name" class="w-full px-5 py-4 glass-input rounded-2xl text-sm" placeholder="Masukkan Nama Lengkap...">
+                    </div>
+                </div>
+
+                <button onclick="mulaiUjian()" class="w-full mt-4 btn-gold px-6 py-4 rounded-2xl font-bold text-base shadow-lg flex items-center justify-center gap-2">
+                    Mulai Asesmen <i class="fas fa-lock"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="hidden flex flex-col md:flex-row min-h-[600px]">
+            
+            <div class="flex-1 p-6 md:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/10">
+                <div>
+                    <div id="cheat-warning" class="hidden bg-red-600 text-white font-bold p-4 rounded-2xl mb-6 text-sm flex justify-between items-center shadow-lg shadow-red-900/50 animate-pulse">
+                        <span><i class="fas fa-exclamation-triangle mr-2 text-xl"></i> Pelanggaran terdeteksi! Anda meninggalkan halaman ujian.</span>
+                        <button onclick="dismissWarning()" class="bg-white text-red-600 px-4 py-2 rounded-xl text-xs hover:bg-gray-100">Kembali ke Ujian</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center border border-[#D4AF37]/30 shadow-inner">
+                                <i class="fas fa-user-graduate text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-bold text-white tracking-wide" id="display-nama">NAMA SISWA</h2>
+                                <p class="text-xs font-medium text-[#D4AF37]" id="display-identitas">NIS | KELAS</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm font-bold">
+                            <span class="text-red-400 bg-red-500/10 border border-red-500/20 px-4 py-2 rounded-xl" id="violation-tracker">Pelanggaran: 0</span>
+                            <span class="font-mono bg-white/10 text-[#D4AF37] border border-[#D4AF37]/30 px-4 py-2 rounded-xl shadow-inner flex items-center gap-2" id="timer">
+                                <i class="fas fa-hourglass-half animate-pulse"></i> 90:00
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div id="question-container" class="mb-8">
+                        <div class="bg-[#D4AF37]/10 border-l-4 border-[#D4AF37] p-5 mb-6 rounded-r-2xl hidden shadow-inner" id="context-box">
+                            <p class="text-sm text-gray-200 font-medium leading-relaxed italic" id="question-context"></p>
+                        </div>
+                        <div class="text-xs font-bold text-[#D4AF37] mb-2 uppercase tracking-[0.2em]" id="question-number-title">Menu Utama 1</div>
+                        <h3 class="text-lg md:text-xl mb-8 font-semibold text-white leading-relaxed" id="question-text"></h3>
+                        <div id="options-container" class="space-y-4"></div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center border-t border-white/10 pt-6 mt-4">
+                    <button onclick="navigasiSoal(-1)" id="btn-prev" class="glass-input px-6 py-3 rounded-xl font-bold text-sm hover:bg-white/10 flex items-center gap-2"><i class="fas fa-arrow-left"></i> Sebelumnya</button>
+                    <button onclick="navigasiSoal(1)" id="btn-next" class="btn-gold px-8 py-3 rounded-xl font-bold text-sm ml-auto flex items-center gap-2">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+                    <button onclick="konfirmasiKumpul()" id="btn-submit" class="bg-gradient-to-r from-emerald-500 to-green-600 text-white px-8 py-3 rounded-xl hidden font-bold text-sm hover:from-emerald-400 hover:to-green-500 shadow-lg ml-auto flex items-center gap-2">Sajikan Hasil <i class="fas fa-concierge-bell"></i></button>
+                </div>
+            </div>
+
+            <div class="w-full md:w-80 bg-black/40 p-6 flex flex-col justify-between border-l border-white/5">
+                <div>
+                    <h4 class="text-sm font-bold text-gray-300 mb-5 flex items-center gap-2 uppercase tracking-wider"><i class="fas fa-th-large text-[#D4AF37]"></i> Peta Menu (Soal)</h4>
+                    <div class="grid grid-cols-5 gap-2.5 overflow-y-auto max-h-[300px] md:max-h-[450px] pr-2 custom-scrollbar" id="grid-navigation">
+                        </div>
+                </div>
+                
+                <div class="mt-8 pt-5 border-t border-white/10 grid grid-cols-1 gap-3 text-xs font-medium text-gray-400">
+                    <div class="flex items-center gap-3"><span class="w-4 h-4 bg-[#D4AF37] rounded-md shadow-[0_0_10px_rgba(212,175,55,0.5)]"></span> Posisi Aktif</div>
+                    <div class="flex items-center gap-3"><span class="w-4 h-4 bg-emerald-500/80 rounded-md border border-emerald-400/50"></span> Sudah Dijawab</div>
+                    <div class="flex items-center gap-3"><span class="w-4 h-4 bg-white/5 border border-white/20 rounded-md"></span> Belum Diisi</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="result-screen" class="hidden text-center py-16 px-6">
+            <div class="w-20 h-20 mx-auto bg-[#D4AF37]/20 text-[#D4AF37] rounded-full flex items-center justify-center text-4xl mb-6 border-2 border-[#D4AF37]/50 shadow-[0_0_30px_rgba(212,175,55,0.2)]">
+                <i class="fas fa-receipt"></i>
+            </div>
+            <h2 class="text-4xl font-extrabold mb-2 text-white tracking-tight">Pelayanan Selesai</h2>
+            <p class="text-[#D4AF37] font-medium mb-10 text-lg tracking-wide uppercase" id="result-identity"></p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-10">
+                <div class="bg-black/30 border border-white/10 rounded-3xl p-6 relative overflow-hidden backdrop-blur-md">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#D4AF37]"></div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Skor Akhir</p>
+                    <div class="text-6xl font-black text-white mt-3 drop-shadow-md" id="final-score">0</div>
+                </div>
+                <div class="bg-black/30 border border-white/10 rounded-3xl p-6 relative overflow-hidden backdrop-blur-md">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Benar / Salah</p>
+                    <div class="text-4xl font-black text-emerald-400 mt-5" id="final-stats">0 / 0</div>
+                </div>
+                <div class="bg-black/30 border border-white/10 rounded-3xl p-6 relative overflow-hidden backdrop-blur-md">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-red-500"></div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Pelanggaran</p>
+                    <div class="text-4xl font-black text-red-400 mt-5" id="final-violations">0</div>
+                </div>
+            </div>
+            
+            <div id="sync-status" class="mb-10 p-4 bg-[#D4AF37]/10 text-[#D4AF37] rounded-2xl font-bold border border-[#D4AF37]/30 inline-block max-w-md mx-auto text-sm animate-pulse shadow-inner">
+                <i class="fas fa-spinner fa-spin mr-2"></i> Mengirim data ke dapur utama (Database)...
+            </div>
+
+            <div>
+                <button onclick="location.reload()" class="bg-white/10 border border-white/20 text-white px-8 py-4 rounded-2xl font-bold text-sm hover:bg-white/20 transition shadow-lg flex items-center justify-center mx-auto gap-2">
+                    <i class="fas fa-door-open"></i> Keluar Restoran
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // =========================================================================
+        // CONFIG & DATABASE SISWA (SESUAI REQUEST)
+        // =========================================================================
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8Wkvj1kEzixbSTfRSw59l7nN-vWrwUkhVe1cwwQX5l493LuHysGIXQJBBpitcgSmo/exec"; 
+        const JUMLAH_SOAL_DITAMPILKAN = 60; 
+        const DURASI_MENIT = 90;
+
+        const dataSiswa = {
+            "XI 01": [
+                {nis:"242510002",nama:"ABDILLAH AL HAIDAR"}, {nis:"242510029",nama:"ALYKA NOER AZIZAH"}, {nis:"242510031",nama:"ANASTASYA KAMILA"}, {nis:"242510033",nama:"ANDI SETIA BUDI"}, {nis:"242510039",nama:"ANNISA NUR SAKINAH"}, {nis:"242510085",nama:"ERIS DESTIANA"}, {nis:"242510090",nama:"FADLAN ANUGRAH"}, {nis:"242510102",nama:"FASHA ATHARIKH"}, {nis:"242510103",nama:"FATIMAH DINARA SAFINA Z"}, {nis:"242510120",nama:"GILANG ABDURAHMAN"}, {nis:"242510121",nama:"GILANG ALFARIZI"}, {nis:"242510149",nama:"Jihan Sri Windyani"}, {nis:"242510181",nama:"Muhamad Rafi Ramdhani"}, {nis:"242510188",nama:"MUHAMMAD DZIKRI F"}, {nis:"242510193",nama:"MUHAMMAD RAIHAN"}, {nis:"242510225",nama:"NOVAL HAIDAR SETIAWAN"}, {nis:"242510245",nama:"RAISYA SITI FATIMAH"}, {nis:"242510252",nama:"REISYA AGUSTINA KAMIL"}, {nis:"242510254",nama:"RENDI MUHAMMAD RIZKY"}, {nis:"242510263",nama:"RIFA NURFITRI"}, {nis:"242510276",nama:"SADIKH NAFIS PARAS"}, {nis:"242510277",nama:"SAFFA RAHMA MUFIDAH"}, {nis:"242510288",nama:"Sely Rosalia"}, {nis:"242510290",nama:"SENI HURRIYAH AGUSTIN"}, {nis:"242510295",nama:"Seva Anjani"}, {nis:"242510303",nama:"SITI ANISA ZULFA ROSIANA"}, {nis:"242510317",nama:"SYIFA MIFTAHUL M"}, {nis:"242510335",nama:"Winda Nurcahya Amala"}, {nis:"242510341",nama:"YUGA RIZKI NURIANA"}, {nis:"242510346",nama:"ZAHRA TYUSITA"}, {nis:"242510349",nama:"Zalfa Avina Putri"}, {nis:"242510352",nama:"Zaskya Sekarwati"}, {nis:"242510354",nama:"ZULFA ROBIUSSANI"}, {nis:"242510357",nama:"MUHAMMAD RIFKI MAULANA F"}, {nis:"242510360",nama:"RANGGA KUSUMA ATMAJA"}
+            ],
+            "XI 02": [
+                {nis:"242510040",nama:"ANNISA RAHMA AKTORI"}, {nis:"242510042",nama:"AQILAH KHAERUNNADA P"}, {nis:"242510054",nama:"Aulia Ramadani Faisal"}, {nis:"242510059",nama:"AYU CAHYA NINGRUM"}, {nis:"242510076",nama:"Desty Nafisha Aura Bunyamin"}, {nis:"242510093",nama:"FADLI FAHRUDIN WIJAYA"}, {nis:"242510094",nama:"Pahrul Roca"}, {nis:"242510115",nama:"FITRIANI RAHMAWATI"}, {nis:"242510122",nama:"GILANG LUTFI NUR IHKSAN"}, {nis:"242510142",nama:"INDRA FRAMUDIA LESMANA"}, {nis:"242510150",nama:"JIHAN ZAKIATUL F"}, {nis:"242510165",nama:"Marcella Rezqia Utami"}, {nis:"242510176",nama:"Moh. Rizki Padilah"}, {nis:"242510178",nama:"MUHAMAD ARSHALAN ASHYAM"}, {nis:"242510179",nama:"Muhamad Dzikri Abdul Rizki"}, {nis:"242510213",nama:"Nazril Moch Bintang R"}, {nis:"242510218",nama:"NENENG NAILA KHOERUNNISA"}, {nis:"242510219",nama:"NENG SYILA NAYLA R"}, {nis:"242510226",nama:"Novia Nur Elsa"}, {nis:"242510231",nama:"PAHMI SETIAWAN"}, {nis:"242510232",nama:"Paisal Alimukti"}, {nis:"242510234",nama:"PANDU RANGGA RESPATI"}, {nis:"242510235",nama:"Pisa Irwansah"}, {nis:"242510236",nama:"Putra Pratama"}, {nis:"242510238",nama:"R. Randhyni Kalina Dwi Putri"}, {nis:"242510256",nama:"Renita Wulandari"}, {nis:"242510262",nama:"Riani Sri Lestari"}, {nis:"242510271",nama:"RIZKI RAMADANI"}, {nis:"242510298",nama:"SILPA MEYDINAH N"}, {nis:"242510311",nama:"SUCI NURLISA APRILLIAN"}, {nis:"242510320",nama:"TASYA KIRANIA ASTARI"}, {nis:"242510340",nama:"Yoana Salsa Apriana"}, {nis:"242510363",nama:"Afzan Kamil Hayat"}
+            ],
+            "XI 03": [
+                {nis:"242510007",nama:"ADAM AKMAL KURNIAWAN"}, {nis:"242510036",nama:"ANISA SRI WAHYUNI"}, {nis:"242510045",nama:"Ardian Pasya"}, {nis:"242510046",nama:"ARI SAHABULLAH NASUTION"}, {nis:"242510052",nama:"ATHIFA KHANSA SALSABILA"}, {nis:"242510057",nama:"Aurelia Puspita Sari"}, {nis:"242510074",nama:"Denis Putra Pratama"}, {nis:"242510075",nama:"DESI"}, {nis:"242510080",nama:"ELEN NURHAYATI"}, {nis:"242510087",nama:"ERVINA LAILA KHOERUNA"}, {nis:"242510100",nama:"Farel Agista Dila"}, {nis:"242510109",nama:"Feby Riyanti"}, {nis:"242510119",nama:"GIA TRI KARTA"}, {nis:"242510126",nama:"Hani Islamiyati"}, {nis:"242510133",nama:"HILMAN FIRMANSYAH"}, {nis:"242510184",nama:"Muhamad Ridwan"}, {nis:"242510191",nama:"MUHAMMAD NAZRIL ILHAM"}, {nis:"242510192",nama:"Muhammad Nurjaman"}, {nis:"242510198",nama:"NABILA KIRANA AZAHRA"}, {nis:"242510222",nama:"NISA NURSA'IDAH"}, {nis:"242510259",nama:"REVA NURZAKIYA AWALIYAH"}, {nis:"242510270",nama:"RIVAN KURNIAWAN"}, {nis:"242510280",nama:"SALMA NURAZIZAH"}, {nis:"242510299",nama:"SILVI FEBRIANDI"}, {nis:"242510300",nama:"SILVIA AGUSTIN"}, {nis:"242510314",nama:"SULTAN MAULANA IQBAL"}, {nis:"242510316",nama:"SYIFA MEILANI"}, {nis:"242510333",nama:"Wazni Robiatul Falah"}, {nis:"242510338",nama:"XENIA ANGGRAENI M"}, {nis:"242510347",nama:"ZAHRAN MUHAMMAD ROHIM"}, {nis:"242510353",nama:"ZEIN ZIANA LESTARI"}, {nis:"242511364",nama:"RAFI PAREZI"}
+            ],
+            "XI 04": [
+                {nis:"242510001",nama:"ABDAN HUBBAN"}, {nis:"242510027",nama:"ALISA NURUL PAJRI ALZAKIAH"}, {nis:"242510038",nama:"Annisa Fauziah"}, {nis:"242510041",nama:"APOER PRIKEL"}, {nis:"242510062",nama:"CAHYANI AULIA"}, {nis:"242510065",nama:"Citra Azzahra Nurfadilah"}, {nis:"242510113",nama:"FITRI AULIASARI"}, {nis:"242510130",nama:"HASBY ADZ DZIKRY NUGRAHA"}, {nis:"242510132",nama:"HILMA FAUZIAH"}, {nis:"242510144",nama:"INTAN FAUZY RAHMA"}, {nis:"242510146",nama:"IRMA FEBRIANTI"}, {nis:"242510154",nama:"Kayla Adinka Salwa"}, {nis:"242510172",nama:"MIFTAH FAHRIZ FAUZAN"}, {nis:"242510186",nama:"Muhamad Soleh Faujan"}, {nis:"242510196",nama:"MUHAMMAD RIDWAN NUGRAHA"}, {nis:"242510203",nama:"NAGITA SILFANI"}, {nis:"242510207",nama:"NAVISA SOPIA"}, {nis:"242510227",nama:"NUR PATIMAH"}, {nis:"242510244",nama:"RAISYA MUTHIA BILQIST"}, {nis:"242510257",nama:"Resti Nurpadila"}, {nis:"242510264",nama:"Rifat Fadllullah Fathir"}, {nis:"242510266",nama:"RIRIN PUSPITA SARI"}, {nis:"242510268",nama:"RISMA JULIANTI"}, {nis:"242510291",nama:"SENI KHOIRINISA"}, {nis:"242510319",nama:"TAFA Q SABILILLAH"}, {nis:"242510329",nama:"WAHID ABDUL ROHMAN"}, {nis:"242510330",nama:"WANDA NURAENI"}, {nis:"242510350",nama:"ZALFA NAFISAH PUTRI SUWARDI"}, {nis:"242510362",nama:"Nuryani"}
+            ],
+            "XI 05": [
+                {nis:"242510004",nama:"ABDUL RAHMAN"}, {nis:"242510015",nama:"Ai Ripah Adawiyah"}, {nis:"242510016",nama:"AIDAH"}, {nis:"242510023",nama:"ALGA HERMANSYAH"}, {nis:"242510025",nama:"ALINA RAHMAWATI"}, {nis:"242510047",nama:"ARINI SETIA MAULIDA"}, {nis:"242510048",nama:"Arip Pratama"}, {nis:"242510058",nama:"AWAL SURYA MAHESA"}, {nis:"242510086",nama:"Ersa Nuraisyah"}, {nis:"242510101",nama:"FARHA FAUZIYAH"}, {nis:"242510106",nama:"Fauzan Fadlur Rohman"}, {nis:"242510107",nama:"FAUZI AHMAD SABILILLAH"}, {nis:"242510116",nama:"GALIH MAULANA AZHAR"}, {nis:"242510117",nama:"GALIH TRIASBUDI"}, {nis:"242510128",nama:"Hapip"}, {nis:"242510131",nama:"Herlan Ahmad Kurniawan"}, {nis:"242510177",nama:"MUHAMAD AROBANI"}, {nis:"242510187",nama:"MUHAMMAD ANDI WAHYUDIN"}, {nis:"242510202",nama:"Nafisah Hijratul Muzdalifah"}, {nis:"242510216",nama:"Nazwa Azkya Aisyilla"}, {nis:"242510229",nama:"NURUL HIDAYAH"}, {nis:"242510241",nama:"RAHMAT RAMDANI"}, {nis:"242510253",nama:"Rena Septiani"}, {nis:"242510260",nama:"REVINA AMELIA"}, {nis:"242510274",nama:"ROMI FEBRIAN"}, {nis:"242510281",nama:"SALSA SITI ROHILAH"}, {nis:"242510289",nama:"Sendi Rohman"}, {nis:"242510304",nama:"SITI NURAENI"}, {nis:"242510305",nama:"SITI NURJANAH"}, {nis:"242510307",nama:"SONA AGNIA SABILA"}, {nis:"242510322",nama:"Tiara Yasmin"}, {nis:"242510332",nama:"Wandi Awaludin"}, {nis:"242510345",nama:"Zahra Nadarotul Hasanah"}, {nis:"242510358",nama:"YESSA LUTFIANI"}
+            ],
+            "XI 06": [
+                {nis:"242510005",nama:"ABDUL ROHIM"}, {nis:"242510021",nama:"Alfajar Adiguna"}, {nis:"242510024",nama:"Alika Fitri Oktaviani"}, {nis:"242510037",nama:"ANNAS ALGHIFARI FADLAN"}, {nis:"242510044",nama:"ARDI RODIYAMSYAH"}, {nis:"242510099",nama:"Fania Lutfiani"}, {nis:"242510127",nama:"HANIFAH NURHASANAH"}, {nis:"242510141",nama:"ILHAM MAULANA"}, {nis:"242510153",nama:"Kasih Lu'lu Maulida"}, {nis:"242510156",nama:"LAILA FIRGINI"}, {nis:"242510157",nama:"Laras Sri Puspita R"}, {nis:"242510158",nama:"LISDA NURAENI"}, {nis:"242510160",nama:"LUSIANA RAHMAWATI ROSIDIN"}, {nis:"242510163",nama:"MALDA"}, {nis:"242510168",nama:"MELISA SITI HUMAIROH"}, {nis:"242510175",nama:"MOCH. ALFHA RAIHAN"}, {nis:"242510190",nama:"MUHAMMAD MUZAKKY"}, {nis:"242510194",nama:"MUHAMAD RAJIB AL-FAJRI"}, {nis:"242510200",nama:"NADILA PUTRI MAHARANI"}, {nis:"242510208",nama:"NAWAL LUTFIATUL M"}, {nis:"242510209",nama:"NAYSA FEBRIANTI"}, {nis:"242510212",nama:"Nazma Tasya Illahi"}, {nis:"242510221",nama:"NIEDAL APRILIANI SOBARNA"}, {nis:"242510282",nama:"SALVA NUR AZIZAH"}, {nis:"242510302",nama:"Sindi Arliani"}, {nis:"242510310",nama:"Sri Handayani"}, {nis:"242510323",nama:"TINA HERMAWATI"}, {nis:"242510324",nama:"TRI HARTINI"}, {nis:"242510325",nama:"Tuti Pitri Yanti"}, {nis:"242510327",nama:"VIA SEPTIANI"}, {nis:"242510331",nama:"WANDA NURUL AZKIYA"}, {nis:"242510337",nama:"Wirdi Asiyami"}, {nis:"242510342",nama:"Yuni Nuraeni"}, {nis:"242510355",nama:"Fitria Ramadhani"}, {nis:"242510356",nama:"Yudha Permana"}
+            ],
+            "XI 07": [
+                {nis:"242510003",nama:"ABDUL FAIQ"}, {nis:"242510028",nama:"ALVA PRAYOGA"}, {nis:"242510030",nama:"Ameliansah Siti Fatimah"}, {nis:"242510049",nama:"ARISMA ANJANI KUSUMAH"}, {nis:"242510063",nama:"CANDRA NUGRAHA PUTRA"}, {nis:"242510064",nama:"CHIKA AULIA RAHMA"}, {nis:"242510073",nama:"DENI AGUSTIANA"}, {nis:"242510081",nama:"ELIN NOVITA SARI"}, {nis:"242510089",nama:"FADIL FADLILAH"}, {nis:"242510097",nama:"PAJAR ABD HAKIM"}, {nis:"242510110",nama:"Filda Fadila"}, {nis:"242510114",nama:"FITRI HARYANI"}, {nis:"242510123",nama:"HAFIZ RAIHAN NUGRAHA"}, {nis:"242510143",nama:"INTAN ALYA PUTRI"}, {nis:"242510151",nama:"JULFI SYEKH ABDILLAH"}, {nis:"242510182",nama:"MUHAMAD RAIHAN"}, {nis:"242510185",nama:"Muhamad Rifqi Ilham N"}, {nis:"242510189",nama:"MUHAMMAD FAHRI HIDAYAT"}, {nis:"242510204",nama:"NAILA SUCI RAHMADANI"}, {nis:"242510206",nama:"Natasya Almaqhvira"}, {nis:"242510214",nama:"NAZWA AULIA"}, {nis:"242510220",nama:"Nesya Khoerunnisa"}, {nis:"242510224",nama:"NOVAL GUSTIA MAULANA"}, {nis:"242510233",nama:"PAIZ FATHURAMDAN"}, {nis:"242510242",nama:"RAI RIZAL NURDIANSYAH"}, {nis:"242510251",nama:"REHANNA JANATUL MAULIDA"}, {nis:"242510269",nama:"Risya Alifia Noventi"}, {nis:"242510272",nama:"Rizky Restiana"}, {nis:"242510273",nama:"Rizkya Putriyani Juwita"}, {nis:"242510287",nama:"SEFFUL PERLATA"}, {nis:"242510296",nama:"SHALMAN ALIEF ALFARIZI"}, {nis:"242510312",nama:"Sulis Sukmawati"}, {nis:"242510339",nama:"YANI NURAENI"}, {nis:"242510351",nama:"ZAMZAM AMIRUL HAQ"}
+            ]
+        };
+
+        // =========================================================================
+        // BANK SOAL
+        // =========================================================================
+        const masterBankSoal = [
+            { c: "TEKS 1: Restoran 'Ayam Geprek Mercon' mengalami penurunan omset sebesar 30% selama 3 bulan terakhir. Pemilik melakukan riset pasar dan menemukan bahwa demografi pelanggan mereka (mahasiswa) kini beralih ke tren makanan 'Plant-based' (berbasis nabati) dan peduli kalori. Di sisi lain, supplier ayam langganan mereka baru saja menawarkan diskon 15% untuk pembelian skala besar.", q: "Berdasarkan matriks SWOT, tindakan strategis (Strategi W-O / Weakness-Opportunity) paling rasional yang menyeimbangkan efisiensi biaya dan tren pasar tanpa merombak total identitas bisnis adalah...", o: ["Memanfaatkan margin dari diskon ayam untuk mensubsidi Research & Development menu pendamping baru berupa 'Jamur Geprek Rendah Kalori'","Mengambil diskon supplier ayam untuk menekan harga jual semurah mungkin agar mahasiswa kembali","Menghentikan suplai ayam dan merubah restoran menjadi 100% Vegan F&B","Menutup cabang yang sepi dan memecat setengah karyawan dapur","Meningkatkan level kepedasan ayam geprek agar viral di media sosial"], a: 0 },
+            { c: "TEKS 2: Dalam teori ekonomi mikro kewirausahaan, hukum 'Diminishing Marginal Returns' (tambahan hasil yang semakin menurun) sering terjadi di dapur produksi. Jika sebuah dapur berukuran 4x4 meter awalnya diisi 2 koki, produksi mencapai 100 porsi/hari. Ditambah 1 koki menjadi 3 orang, produksi naik 160 porsi/hari. Namun saat ditambah menjadi 5 koki, produksi justru turun menjadi 140 porsi/hari.", q: "Apa justifikasi paling logis dari perspektif Aspek Operasional Produksi atas anomali penurunan output pada TEKS 2 tersebut?", o: ["Keterbatasan kapasitas fisik dapur (ruang gerak dan alat) memicu inefisiensi, antrean alat, dan potensi kecelakaan kerja","Koki tambahan memiliki sertifikasi keahlian yang lebih rendah dari koki awal","Tingkat kelelahan koki meningkat karena jam kerja yang dipaksakan melebihi standar operasional","Bahan mentah yang dikirim oleh supplier mengalami penurunan kualitas secara drastis","Permintaan konsumen menurun sehingga koki sengaja memperlambat ritme kerja"], a: 0 },
+            { c: "TEKS 3: Sebuah 'Cloud Kitchen' yang menjual aneka Pasta Italia mendapati bahwa 60% komplain di aplikasi ojek online adalah: 'Saus pasta terlalu kering/mengental saat tiba di rumah' dan 'Wadah plastiknya meleleh di bagian bawah'. Jarak tempuh rata-rata kurir adalah 20 menit.", q: "Berdasarkan masalah logistik di atas, mitigasi operasional paling tepat yang harus dieksekusi oleh manajemen dapur adalah...", o: ["Mengganti kemasan ke bahan Paper Bowl Food Grade serta memisahkan saus di kemasan kecil kedap udara","Mengganti kurir ojek online dengan armada pengiriman milik restoran sendiri yang ber-AC","Merebus pasta hingga overcooked (sangat lembek) agar tidak menyerap saus selama perjalanan","Menurunkan harga jual pasta sebesar 20% sebagai kompensasi kepada pelanggan","Menambahkan pengawet cair dan tambahan air ke dalam saus pasta"], a: 0 },
+            { c: "TEKS 4: Sebuah UMKM Kue Kering menggunakan margarin curah tanpa merek untuk menekan biaya produksi (Cost Leadership Strategy). Namun, di label kemasan produknya, ia secara eksplisit mencantumkan tulisan 'Menggunakan 100% Butter Premium' agar harga jualnya bisa bersaing di kelas atas.", q: "Berdasarkan prinsip perlindungan konsumen dan kelayakan usaha, risiko fundamental (Threat) yang paling mematikan dari taktik False Claim ini adalah...", o: ["Gugatan hukum penipuan publik dan pencabutan izin edar P-IRT/BPOM secara permanen","Terjadinya penumpukan stok karena rasa kue pada akhirnya tidak disukai konsumen","Kesulitan menghitung Break Even Point (BEP) karena harga margarin berfluktuasi","Pegawai akan meminta kenaikan gaji karena omset perusahaan terlihat sangat besar","Kompetitor akan meniru resep tersebut dan menjualnya dengan lebih murah"], a: 0 },
+            { c: "TEKS 5: Inovasi kemasan Modified Atmosphere Packaging (MAP) sering digunakan untuk mengemas salad buah segar agar tahan lama di swalayan. Konsep kerjanya adalah mengubah komposisi gas di dalam kemasan.", q: "Fungsi utama dari pengurangan kadar oksigen dan penambahan nitrogen dalam kemasan MAP tersebut secara biokimia adalah...", o: ["Menghambat laju respirasi buah dan mencegah oksidasi serta pertumbuhan bakteri aerobik","Membunuh seluruh virus dan bakteri patogen yang menempel pada kemasan luar","Memberikan rasa manis tambahan pada salad buah tanpa perlu gula buatan","Mencegah kemasan menggelembung dan meledak saat didistribusikan ke dataran tinggi","Membuat bobot salad buah menjadi lebih ringan sehingga menghemat biaya pengiriman"], a: 0 },
+            { c: "TEKS 6: Anda memiliki bisnis Katering Sehat. Biaya Produksi 1 box bento adalah Rp 22.000. Anda ingin menjualnya di Supermarket 'Maju Jaya'. Supermarket menetapkan sistem Konsinyasi (Titip Jual) dan mengambil komisi sebesar 20% dari harga jual rak.", q: "Berapa Harga Jual di Rak Supermarket yang harus Anda tetapkan agar Anda tetap mengantongi Laba Kotor bersih sebesar Rp 10.000 per box?", o: ["Rp 40.000","Rp 32.000","Rp 38.400","Rp 42.000","Rp 50.000"], a: 0 },
+            { c: "TEKS 7: Strategi 'Loss Leader Pricing' adalah menjual satu produk andalan dengan harga sangat murah (bahkan rugi) untuk memancing konsumen datang ke restoran.", q: "Syarat mutlak agar strategi ini tidak membuat perusahaan bangkrut adalah...", o: ["Konsumen harus digiring untuk membeli produk pendamping (minuman/dessert) yang memiliki margin laba sangat tinggi","Harga bahan baku produk andalan tersebut harus disubsidi oleh pemerintah","Promosi ini hanya boleh dilakukan satu kali dalam setahun saat hari raya","Perusahaan harus memotong gaji karyawan untuk menutupi kerugian produk andalan","Kualitas produk andalan harus diturunkan drastis tanpa sepengetahuan konsumen"], a: 0 },
+            { c: "NUMERASI 41: Sebuah restoran menjual Burger seharga Rp 40.000 untuk Dine-in. Restoran mendaftar ke aplikasi Ojek Online dengan potongan komisi sebesar 20% per transaksi.", q: "Berapa harga jual yang harus dipasang di aplikasi Ojek Online agar restoran tetap menerima pendapatan bersih Rp 40.000?", o: ["Rp 48.000", "Rp 50.000", "Rp 42.000", "Rp 60.000", "Rp 52.000"], a: 1 },
+            { c: "TEKS 42: Konsep 'Menu Engineering' membagi hidangan menjadi 4 kategori: Star, Plowhorse, Puzzle, dan Dog.", q: "Tindakan manajerial paling tepat untuk menu yang masuk kategori 'Plowhorse' (Laris manis namun margin kecil) seperti es teh manis adalah...", o: ["Menghapusnya dari daftar menu", "Menaikkan harga secara perlahan atau mengurangi sedikit porsinya untuk memperbaiki margin", "Menurunkan harga agar semakin laris", "Mengubah resep total", "Berhenti mempromosikannya sama sekali"], a: 1 },
+            { c: "TEKS 43: Restoran Seafood sering mengalami masalah 'Shrinkage' (penyusutan berat). Misalnya, 1 kg Udang segar setelah dikupas kulitnya tersisa 600 gram daging bersih (Yield 60%).", q: "Jika harga beli Udang utuh adalah Rp 120.000/kg, berapakah modal dasar (HPP riil) untuk 1 kg daging udang bersih siap masak?", o: ["Rp 120.000", "Rp 72.000", "Rp 150.000", "Rp 200.000", "Rp 180.000"], a: 3 },
+            { c: "TEKS 44: 'Cross-selling' adalah strategi menawarkan produk komplementer (pelengkap) kepada konsumen.", q: "Contoh penerapan Cross-selling yang paling presisi di kasir restoran cepat saji adalah...", o: ["Menawarkan pelanggan untuk mengganti ukuran minumannya dari Reguler ke Large (Upsize)", "Menawarkan pelanggan menambah es krim sebagai dessert setelah mereka memesan paket utama ayam", "Memberikan diskon 50% untuk pembelian besok", "Membagikan brosur menu baru", "Menyarankan pelanggan untuk makan di tempat saja"], a: 1 },
+            { c: "TEKS 45: Manajemen Krisis: Sebuah video viral menunjukkan pelanggan menemukan benda asing di dalam mangkuk mi ayam restoran Anda.", q: "SOP penanganan krisis pertama yang paling beretika dan mampu meredam blunder digital adalah...", o: ["Menghapus komentar dan memblokir akun pelanggan tersebut", "Membuat pernyataan resmi permintaan maaf, menginvestigasi dapur, dan memberi kompensasi secara transparan", "Mengancam akan menuntut pelanggan dengan UU ITE", "Membayar buzzer untuk menutupi berita tersebut", "Menyalahkan supplier bahan baku secara publik"], a: 1 },
+            { c: "NUMERASI 46: Mesin Espresso dibeli seharga Rp 36.000.000 dengan perkiraan umur ekonomis selama 3 tahun (36 bulan) tanpa nilai sisa.", q: "Berapakah Biaya Penyusutan (Depresiasi) mesin per bulan yang masuk komponen Fixed Cost?", o: ["Rp 100.000", "Rp 500.000", "Rp 1.000.000", "Rp 1.500.000", "Rp 3.000.000"], a: 2 },
+            { c: "TEKS 47: Untuk meminimalisir Food Waste, katering menerapkan konsep Zero Waste Cooking.", q: "Penerapan konsep tersebut pada bahan baku ayam utuh yang paling ideal adalah...", o: ["Membuang tulang ayam ke tempat sampah organik", "Merebus tulang dan ceker ayam menjadi kaldu dasar menu sup", "Menjual sisa ayam mentah ke pasar", "Memberikan sisa makanan pelanggan ke hewan liar", "Memasak ayam hanya setengah matang"], a: 1 },
+            { c: "NUMERASI 48: Modal awal gerai jus buah adalah Rp 20.000.000. Rata-rata Laba Bersih bulanan stabil di angka Rp 2.500.000.", q: "Berdasarkan data operasional tersebut, berapakah nilai Return on Investment (ROI) gerai dalam jangka waktu 1 tahun?", o: ["12,5%", "25%", "50%", "100%", "150%"], a: 4 },
+            { c: "TEKS 49: 'Ghost Kitchen' atau 'Cloud Kitchen' merupakan model bisnis F&B yang murni hanya melayani pesanan online delivery.", q: "Keuntungan utama model bisnis ini dalam memangkas struktur biaya usaha (Cost Structure) adalah...", o: ["Penghapusan total biaya bahan baku", "Pengurangan drastis pada Biaya Sewa Tempat komersial dan Gaji pelayan", "Tidak perlu membayar pajak penghasilan", "Bebas dari biaya komisi aplikasi ojek online", "Harga jual bisa ditekan hingga Rp 0"], a: 1 },
+            { c: "TEKS 50: Pelanggan sering memberikan rating bintang 1 di Google Maps karena 'Harga dianggap terlalu mahal' meskipun cita rasa masakan dinilai enak.", q: "Strategi pemasaran untuk memperbaiki Perceived Value tanpa harus mengorbankan harga jual adalah...", o: ["Mengurangi porsi makanan agar terlihat murah", "Memperbaiki tata piring (Plating), kualitas kemasan kemitraan, dan keramahtamahan staf", "Menutup akun Google Maps restoran", "Memarahi pelanggan yang memberi ulasan buruk", "Mengganti bahan baku dengan yang murahan"], a: 1 },
+            { c: "TEKS 51: Teknik Psychological Pricing sering diaplikasikan dengan menetapkan harga psikologis seperti Rp 19.900.", q: "Tujuan utama taktik harga ini dikaitkan dengan kognisi konsumen adalah...", o: ["Membuat kasir kesulitan mencari uang kembalian", "Memberikan ilusi psikologis bahwa harga produk berada di kategori angka yang lebih murah", "Menghindari pajak pertambahan nilai", "Memperpanjang masa kadaluarsa produk", "Meningkatkan kualitas bahan baku di mata konsumen"], a: 1 },
+            { c: "NUMERASI 52: Restoran beriklan di Instagram Ads dengan anggaran Rp 500.000 dan memperoleh 50 orang pembeli baru.", q: "Berapakah nilai Customer Acquisition Cost (CAC) per satu pelanggan baru?", o: ["Rp 10.000", "Rp 20.000", "Rp 40.000", "Rp 50.000", "Rp 100.000"], a: 0 },
+            { c: "TEKS 53: Analisis SWOT: Kedai Kopi Anda bertempat di depan sekolah, tetapi regulasi melarang keras penjualan minuman berkafein tinggi kepada siswa.", q: "Bagaimana tindakan pivot rasional untuk mengubah Ancaman regulasi ini menjadi Peluang pasar?", o: ["Menjual kopi kafein tinggi secara diam-diam", "Meluncurkan lini produk unggulan non-kopi baru seperti Susu Kurma dan Cokelat Premium", "Memprotes pihak sekolah agar mencabut larangan", "Pindah lokasi usaha ke luar kota", "Menutup usaha di pagi hari"], a: 1 },
+            { c: "TEKS 54: Proses Blanching (mencelup sayur sebentar ke air mendidih lalu es) dilakukan pada sayuran sebelum dibekukan.", q: "Fungsi biokimia mendasar dari proses kerja blanching ini adalah...", o: ["Membuat sayuran menjadi sangat asin", "Menonaktifkan enzim penyebab kebusukan dan menjaga warna sayuran tetap cerah alami", "Menambahkan bakteri baik pada sayuran", "Melarutkan semua karbohidrat dalam sayuran", "Mematangkan sayuran hingga hancur"], a: 1 },
+            { c: "NUMERASI 55: Untuk membuat 1 loyang Brownies diperlukan 200 gram cokelat blok. Harga 1 kg cokelat blok dipasaran sebesar Rp 80.000.", q: "Berapakah kebutuhan biaya (HPP bahan) cokelat blok jika Anda memproduksi 5 loyang Brownies?", o: ["Rp 16.000", "Rp 32.000", "Rp 40.000", "Rp 80.000", "Rp 160.000"], a: 3 },
+            { c: "TEKS 56: Dalam siklus hidup produk kuliner (Product Life Cycle), terdapat fase 'Decline' di mana grafik penjualan terus menurun akibat kejenuhan pasar.", q: "Tindakan inovasi taktis (pivot) yang biasa ditempuh wirausahawan pada fase penurunan ini adalah...", o: ["Mempertahankan produk dengan menaikkan harga tinggi", "Menarik produk dari pasar atau meluncurkan re-branding serta re-formulation rasa baru", "Menambah kapasitas mesin produksi besar-besaran", "Meminjam uang ke bank untuk produksi massal", "Membuka franchise sebanyak mungkin"], a: 1 },
+            { c: "TEKS 57: Sebuah toko roti menetapkan Standard Recipe secara disiplin dan menimbangnya menggunakan timbangan digital presisi.", q: "Tujuan finansial dari kedisiplinan operasional penimbangan adonan tersebut adalah...", o: ["Memperlambat proses produksi", "Mencegah kebocoran biaya variabel (HPP) akibat porsi adonan tidak terkontrol", "Membuat roti terlihat lebih besar", "Menghindari inspeksi dari dinas kesehatan", "Mengurangi jumlah kalori pada roti"], a: 1 },
+            { c: "NUMERASI 58: Anda mempekerjakan 2 pramusaji upah per jam. Mereka bekerja 8 jam/hari selama 25 hari dalam sebulan dengan upah Rp 15.000/jam.", q: "Berapakah total alokasi Fixed Cost Gaji yang wajib dikeluarkan bulan ini untuk kedua pekerja tersebut?", o: ["Rp 3.000.000", "Rp 4.000.000", "Rp 5.000.000", "Rp 6.000.000", "Rp 7.500.000"], a: 3 },
+            { c: "TEKS 59: A/B Testing adalah teknik pemasaran digital dengan menyajikan dua versi iklan berbeda kepada segmen audiens yang sama.", q: "Jika Iklan A (Foto Produk) mendapat 100 klik, sedangkan Iklan B (Video Behind the Scene) mendapat 500 klik, langkah keputusan bisnis yang rasional adalah...", o: ["Menghentikan Iklan B karena memboroskan server", "Mengalihkan alokasi anggaran penuh ke Iklan B karena memicu engagement lebih tinggi", "Tetap membagi anggaran 50:50 agar adil", "Menaikkan harga produk 5x lipat", "Berhenti beriklan secara digital"], a: 1 },
+            { c: "TEKS 60: Salah satu risiko utama operasional usaha kuliner adalah tingginya tingkat keluar-masuk karyawan (Employee Turnover).", q: "Dampak buruk langsung dari tingginya Employee Turnover bagi stabilitas divisi produksi dapur adalah...", o: ["Mengurangi tagihan listrik bulanan", "Meningkatnya biaya rekrutmen dan penurunan konsistensi mutu rasa karena staf baru wajib dilatih ulang", "Menu restoran akan selalu bertambah setiap minggu", "Restoran akan semakin dikenal masyarakat", "Pajak perusahaan otomatis menurun"], a: 1 },
+            { c: "NUMERASI 81: Mesin pembuat es (Ice Maker) dibeli seharga Rp 12.000.000. Mesin ini diperkirakan bisa digunakan selama 5 tahun dengan nilai sisa (nilai jual bekas) Rp 2.000.000 di akhir tahun ke-5.", q: "Menggunakan metode penyusutan garis lurus, berapakah Beban Penyusutan mesin per bulan yang harus ditambahkan ke Fixed Cost?", o: ["Rp 100.000", "Rp 166.666 (Dibulatkan Rp 167.000)", "Rp 200.000", "Rp 250.000", "Rp 500.000"], a: 1 },
+            { c: "TEKS 82: HACCP (Hazard Analysis and Critical Control Points) adalah standar keamanan pangan global. Salah satu 'Critical Control Point' (CCP) pada pengolahan susu sapi segar adalah proses pemanasan.", q: "Tindakan mitigasi yang paling sesuai standar CCP untuk membunuh patogen pada susu tanpa merusak nilai gizinya secara ekstrem adalah...", o: ["Membekukan susu di suhu -20 derajat Celcius selama seminggu", "Merebus susu hingga mendidih bergolak (100 derajat Celcius) selama 1 jam", "Melakukan Pasteurisasi pada suhu 72 derajat Celcius selama 15 detik", "Menjemur susu di bawah terik matahari", "Mencampur susu dengan cairan alkohol food grade"], a: 2 },
+            { c: "TEKS 83: 'Penetration Pricing' adalah strategi menetapkan harga jual di bawah harga pasar saat pertama kali membuka usaha.", q: "Risiko psikologis jangka panjang dari strategi penetrasi harga ini bagi merek (Brand Image) Anda adalah...", o: ["Konsumen akan menganggap kualitas makanan Anda buruk/murahan dan menolak membeli saat harga dinormalkan kembali", "Kompetitor akan langsung menutup usahanya", "Bahan baku akan menjadi lebih mudah didapat", "Investor akan memberikan modal yang tidak terbatas", "Pajak daerah akan diturunkan secara permanen"], a: 0 },
+            { c: "TEKS 84: Sebuah kafe memiliki kapasitas 50 kursi. Pada jam makan siang (12.00-14.00), tingkat keterisian kursi mencapai 100%, namun banyak pelanggan di luar yang marah karena tidak kebagian tempat.", q: "Strategi manajerial (Revenue Management) terbaik tanpa perlu menyewa ruko baru adalah...", o: ["Menutup kafe agar pelanggan di luar tidak perlu antre", "Mencopot kursi dan memaksa semua orang makan berdiri", "Membatasi waktu maksimal dine-in menjadi 60 menit dan mendorong layanan Take-Away dengan diskon khusus jam sibuk", "Menaikkan harga minuman 10x lipat", "Memarahi pelanggan yang sudah selesai makan namun masih mengobrol"], a: 2 },
+            { c: "NUMERASI 85: Restoran Cepat Saji menjual Ayam Goreng. Harga 1 porsi Rp 20.000. Komposisi HPP: Ayam Rp 8.000, Beras Rp 2.000, Minyak Rp 1.000, Box Rp 1.500. Restoran menerapkan Pajak Restoran (PB1) 10% di luar harga jual.", q: "Berapa total uang yang harus dibayar konsumen dan berapa Margin Kotor (Gross Profit) yang diterima restoran per porsi?", o: ["Konsumen bayar Rp 20.000, Margin Restoran Rp 7.500", "Konsumen bayar Rp 22.000, Margin Restoran Rp 7.500", "Konsumen bayar Rp 22.000, Margin Restoran Rp 9.500", "Konsumen bayar Rp 20.000, Margin Restoran Rp 5.500", "Konsumen bayar Rp 24.000, Margin Restoran Rp 7.500"], a: 1 }
+        ];
+
+        // Generator Dinamis tambahan jika soal kurang dari 60 (untuk memfasilitasi kebutuhan render UI)
+        const jenisUsaha = ["Kedai Kopi", "Bistro", "Patisserie", "Katering Sehat", "Food Truck"];
+        while(masterBankSoal.length < 60) {
+            let usaha = jenisUsaha[Math.floor(Math.random() * jenisUsaha.length)];
+            let fc = (Math.floor(Math.random() * 5) + 5) * 1000000;
+            let vc = (Math.floor(Math.random() * 10) + 5) * 1000;
+            let margin = (Math.floor(Math.random() * 4) + 2) * 5000;
+            let bep = Math.ceil(fc / margin);
+            masterBankSoal.push({
+                c: `KASUS MANAJEMEN: ${usaha} beroperasi dengan Fixed Cost Rp ${fc.toLocaleString('id-ID')} dan Margin per porsi Rp ${margin.toLocaleString('id-ID')}.`,
+                q: "Berapa target porsi yang harus dicapai untuk menyentuh BEP?",
+                o: [`${bep} porsi`, `${bep + 100} porsi`, `${Math.ceil(fc/vc)} porsi`, `${bep - 50} porsi`, `${bep + 250} porsi`],
+                a: 0
+            });
+        }
+
+        // =========================================================================
+        // JALANNYA STATE APLIKASI UJIAN
+        // =========================================================================
+        let waktuDetik = DURASI_MENIT * 60;
+        let soalSiswa = [];
+        let jawabanSiswa = [];
+        let indexSoal = 0;
+        let intervalTimer;
+        let totalPelanggaran = 0;
+        let isUjianAktif = false;
+        
+        let userNis = "";
+        let userNama = "";
+        let userKelas = "";
+
+        function loadSiswa() {
+            const kelas = document.getElementById('class_select').value;
+            const containerSiswa = document.getElementById('student_select_container');
+            const selectSiswa = document.getElementById('student_select');
+            const containerManual = document.getElementById('manual_input_container');
+
+            if (kelas === "Manual") {
+                containerSiswa.classList.add('hidden');
+                containerManual.classList.remove('hidden');
+            } else if (kelas && dataSiswa[kelas]) {
+                containerManual.classList.add('hidden');
+                containerSiswa.classList.remove('hidden');
+                selectSiswa.innerHTML = '<option value="">-- Pilih Nama Reservasi --</option>';
+                dataSiswa[kelas].forEach(s => {
+                    selectSiswa.innerHTML += `<option value="${s.nis}">${s.nama}</option>`;
+                });
+            } else {
+                containerSiswa.classList.add('hidden');
+                containerManual.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // PROSEDUR ANTI-FRAUD / TAB SWITCH LOCK
+        // =========================================================================
+        document.addEventListener("visibilitychange", () => {
+            if (isUjianAktif && document.hidden) {
+                totalPelanggaran++;
+                document.getElementById('violation-tracker').textContent = `Pelanggaran: ${totalPelanggaran}`;
+                
+                document.getElementById('quiz-screen').classList.add('blur-screen');
+                document.getElementById('cheat-warning').classList.remove('hidden');
+                
+                if(totalPelanggaran >= 3) {
+                    alert("BATAS PELANGGARAN TERPENUHI! Pelayanan dihentikan dan meja ditutup.");
+                    kumpulkanUjian();
+                }
+            }
+        });
+
+        function dismissWarning() {
+            document.getElementById('quiz-screen').classList.remove('blur-screen');
+            document.getElementById('cheat-warning').classList.add('hidden');
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (isUjianAktif) {
+                if (e.key === "PrintScreen" || e.key === "F12" || (e.ctrlKey && (e.key === "c" || e.key === "v" || e.key === "p" || e.key === "s" || e.key === "u"))) {
+                    e.preventDefault();
+                    alert("Fungsi ini dikunci selama pelayanan berlangsung.");
+                }
+            }
+        });
+
+        function requestFullScreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) { elem.requestFullscreen(); }
+            else if (elem.webkitRequestFullscreen) { elem.webkitRequestFullscreen(); }
+            else if (elem.msRequestFullscreen) { elem.msRequestFullscreen(); }
+        }
+
+        // =========================================================================
+        // INISIALISASI & GENERATOR GRID NAVIGASI
+        // =========================================================================
+        function mulaiUjian() {
+            const kls = document.getElementById('class_select').value;
+            if (!kls) return alert("Pilih Meja (Kelas) terlebih dahulu!");
+
+            if (kls === "Manual") {
+                userNis = document.getElementById('manual_nis').value.trim();
+                userNama = document.getElementById('manual_name').value.trim();
+                userKelas = "Tamu Khusus";
+                if(!userNis || !userNama) return alert("Lengkapi NIS dan Nama Lengkap!");
+            } else {
+                const selectSiswa = document.getElementById('student_select');
+                if(!selectSiswa.value) return alert("Pilih Nama Reservasi Anda!");
+                userNis = selectSiswa.value;
+                userNama = selectSiswa.options[selectSiswa.selectedIndex].text;
+                userKelas = kls;
+            }
+
+            document.getElementById('display-nama').textContent = userNama.toUpperCase();
+            document.getElementById('display-identitas').textContent = `${userNis} | ${userKelas}`;
+
+            // Acak Soal
+            soalSiswa = [...masterBankSoal].sort(() => 0.5 - Math.random()).slice(0, JUMLAH_SOAL_DITAMPILKAN);
+            
+            // Acak Opsi Jawaban
+            soalSiswa = soalSiswa.map(soal => {
+                let opsiObj = soal.o.map((text, idx) => ({ text, isCorrect: idx === soal.a }));
+                opsiObj.sort(() => 0.5 - Math.random());
+                return {
+                    c: soal.c,
+                    q: soal.q,
+                    o: opsiObj.map(obj => obj.text),
+                    a: opsiObj.findIndex(obj => obj.isCorrect)
+                };
+            });
+
+            jawabanSiswa = new Array(JUMLAH_SOAL_DITAMPILKAN).fill(null);
+            indexSoal = 0;
+
+            document.getElementById('register-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            isUjianAktif = true;
+            try { requestFullScreen(); } catch(e) {}
+            buildGridNavigation();
+            renderSoal();
+            mulaiTimer();
+        }
+
+        function buildGridNavigation() {
+            const gridContainer = document.getElementById('grid-navigation');
+            gridContainer.innerHTML = "";
+            for(let i = 0; i < JUMLAH_SOAL_DITAMPILKAN; i++) {
+                gridContainer.innerHTML += `
+                    <button onclick="lompatKeSoal(${i})" id="grid-btn-${i}" class="h-10 w-full font-bold rounded-xl text-xs text-center transition-all flex justify-center items-center bg-white/5 border border-white/10 text-gray-400 hover:bg-white/10">
+                        ${i + 1}
+                    </button>
+                `;
+            }
+        }
+
+        function updateGridStatus() {
+            for(let i = 0; i < JUMLAH_SOAL_DITAMPILKAN; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                if(!btn) continue;
+                
+                btn.className = "h-10 w-full font-bold rounded-xl text-xs text-center transition-all flex justify-center items-center ";
+                
+                if(i === indexSoal) {
+                    btn.className += "bg-[#D4AF37] text-gray-900 shadow-[0_0_15px_rgba(212,175,55,0.4)] border-none";
+                } else if(jawabanSiswa[i] !== null) {
+                    btn.className += "bg-emerald-500/80 text-white border-emerald-400/50";
+                } else {
+                    btn.className += "bg-white/5 border border-white/10 text-gray-400 hover:bg-white/10";
+                }
+            }
+        }
+
+        function renderSoal() {
+            const data = soalSiswa[indexSoal];
+            document.getElementById('question-number-title').innerHTML = `<i class="fas fa-utensils mr-2"></i>Menu Utama ${indexSoal + 1}`;
+            
+            const contextBox = document.getElementById('context-box');
+            if(data.c) {
+                contextBox.classList.remove('hidden');
+                document.getElementById('question-context').textContent = data.c;
+            } else {
+                contextBox.classList.add('hidden');
+            }
+
+            document.getElementById('question-text').textContent = data.q;
+            
+            const wadah = document.getElementById('options-container');
+            wadah.innerHTML = ''; 
+
+            const abjad = ['A', 'B', 'C', 'D', 'E'];
+            data.o.forEach((opsi, i) => {
+                const dicentang = jawabanSiswa[indexSoal] === i ? 'checked' : '';
+                wadah.innerHTML += `
+                    <label class="block relative cursor-pointer group">
+                        <input type="radio" name="opsiJawaban" class="option-input peer hidden" value="${i}" ${dicentang} onchange="simpanJawaban(${i})">
+                        <div class="option-card p-4 rounded-2xl flex items-start gap-4">
+                            <span class="abjad-badge inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 text-gray-400 font-bold text-xs shrink-0 transition-colors group-hover:bg-white/20 group-hover:text-white">${abjad[i]}</span>
+                            <span class="font-medium text-sm leading-relaxed text-gray-200 mt-0.5 group-hover:text-white transition-colors">${opsi}</span>
+                        </div>
+                    </label>
+                `;
+            });
+
+            document.getElementById('btn-prev').classList.toggle('invisible', indexSoal === 0);
+            if (indexSoal === JUMLAH_SOAL_DITAMPILKAN - 1) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+
+            updateGridStatus();
+        }
+
+        function simpanJawaban(val) { 
+            jawabanSiswa[indexSoal] = val; 
+            updateGridStatus();
+        }
+        
+        function navigasiSoal(arah) {
+            indexSoal += arah;
+            renderSoal();
+        }
+
+        function lompatKeSoal(n) {
+            indexSoal = n;
+            renderSoal();
+        }
+
+        function mulaiTimer() {
+            intervalTimer = setInterval(() => {
+                waktuDetik--;
+                let m = Math.floor(waktuDetik / 60);
+                let s = waktuDetik % 60;
+                document.getElementById('timer').innerHTML = `<i class="fas fa-hourglass-half"></i> ${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+                
+                if (waktuDetik <= 0) {
+                    clearInterval(intervalTimer);
+                    alert("Waktu pelayanan telah habis.");
+                    kumpulkanUjian();
+                }
+            }, 1000);
+        }
+
+        function konfirmasiKumpul() {
+            const kosong = jawabanSiswa.filter(x => x === null).length;
+            if(kosong > 0) {
+                if(!confirm(`Masih ada ${kosong} menu yang belum Anda sajikan. Yakin ingin menutup pesanan?`)) return;
+            } else {
+                if(!confirm("Anda yakin ingin menyajikan hasil masakan Anda sekarang?")) return;
+            }
+            kumpulkanUjian();
+        }
+
+        function kumpulkanUjian() {
+            isUjianAktif = false;
+            clearInterval(intervalTimer);
+            try { if (document.exitFullscreen) { document.exitFullscreen(); } } catch(e) {}
+
+            let skorBenar = 0;
+            let logDetail = [];
+            
+            soalSiswa.forEach((soal, i) => {
+                const isBenar = jawabanSiswa[i] === soal.a;
+                if (isBenar) skorBenar++;
+                logDetail.push(`S${i+1}:${isBenar ? 'B' : 'S'}`);
+            });
+
+            const skorSalah = JUMLAH_SOAL_DITAMPILKAN - skorBenar;
+            const nilaiAkhir = Math.round((skorBenar / JUMLAH_SOAL_DITAMPILKAN) * 100);
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            document.getElementById('result-identity').textContent = `${userNama.toUpperCase()} - ${userKelas}`;
+            document.getElementById('final-score').textContent = nilaiAkhir;
+            document.getElementById('final-stats').textContent = `${skorBenar} / ${skorSalah}`;
+            document.getElementById('final-violations').textContent = totalPelanggaran;
+
+            kirimData(nilaiAkhir, skorBenar, skorSalah, logDetail.join(", "));
+        }
+
+        function kirimData(skor, benar, salah, detail) {
+            const statusUi = document.getElementById('sync-status');
+            const payload = {
+                nis: userNis,
+                nama: userNama,
+                kelas: userKelas,
+                skor: skor,
+                benar: benar,
+                salah: salah,
+                pelanggaran: totalPelanggaran,
+                detailJawaban: detail
+            };
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                statusUi.className = "mb-10 p-4 bg-emerald-500/10 text-emerald-400 rounded-2xl font-bold border border-emerald-500/30 inline-block max-w-md mx-auto text-sm shadow-inner";
+                statusUi.innerHTML = `<i class="fas fa-check-double mr-2"></i> Pesanan berhasil dikirim ke Dapur Utama!`;
+            }).catch(() => {
+                statusUi.className = "mb-10 p-4 bg-red-500/10 text-red-400 rounded-2xl font-bold border border-red-500/30 inline-block max-w-md mx-auto text-sm shadow-inner";
+                statusUi.innerHTML = `<i class="fas fa-times-circle mr-2"></i> Gagal terhubung ke Dapur Utama. Harap Screenshot struk (layar) ini!`;
+            });
+        }
+    </script>
+</body>
+</html>
